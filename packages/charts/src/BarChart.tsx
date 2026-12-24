@@ -51,6 +51,7 @@ import {
   barPath,
   groupSegments,
   mixBars,
+  stackedBarStart,
   stackSegments,
   stackTotals,
 } from "./trend-bars";
@@ -80,7 +81,6 @@ const PADDING_OUTER = 0.16;
 const GROUP_GAP = 4;
 const GROUPED_BAR_MAX = 28;
 const STACKED_BAR_MAX = 40;
-const STACK_GAP = 2;
 const GROW_STAGGER = 35;
 const GROW_STAGGER_MAX = 400;
 const VALUE_LABEL_GAP = 6;
@@ -215,7 +215,7 @@ export function BarChart(props: BarChartProps) {
         const offset = stacked() ? 0 : segment.slot * (thickness + GROUP_GAP);
         let from = frame.value(segment.from);
         const to = frame.value(segment.to);
-        if (segment.inner) from += Math.sign(to - from) * STACK_GAP;
+        if (segment.inner) from = stackedBarStart(from, to);
         return {
           id: `${segment.band}:${segment.series.key}`,
           band: segment.band,

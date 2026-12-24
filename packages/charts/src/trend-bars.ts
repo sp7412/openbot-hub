@@ -4,6 +4,7 @@ import type { ShownSeries } from "./chart-series";
 import type { ChartRow } from "./chart-types";
 
 const BAR_RADIUS = 8;
+const STACK_GAP = 2;
 
 type Corners = Readonly<{ topLeft: number; topRight: number; bottomRight: number; bottomLeft: number }>;
 
@@ -84,6 +85,11 @@ export function stackSegments(rows: readonly ChartRow[], series: readonly ShownS
       return [{ band, slot: cell.slot, series: cell.entry, from, to, outer, inner: from !== 0 }];
     });
   });
+}
+
+export function stackedBarStart(from: number, to: number): number {
+  const length = Math.abs(to - from);
+  return from + Math.sign(to - from) * Math.min(STACK_GAP, length / 2);
 }
 
 export function mixBars(from: BarShape, to: BarShape, progress: number): BarShape {
